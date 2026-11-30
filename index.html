@@ -25,7 +25,7 @@ h2 em{font-style:normal;color:var(--gold)}
 p{margin-bottom:14px}
 .mut{color:var(--mut)}
 .hero{padding:28px 0 40px;text-align:center}
-.logo{width:min(86%,380px);display:block;margin:0 auto 6px;-webkit-mask-image:radial-gradient(closest-side,#000 68%,transparent);mask-image:radial-gradient(closest-side,#000 68%,transparent);animation:float 5s ease-in-out infinite}
+.logo{width:min(108%,480px);display:block;margin:0 calc((100% - min(108%,480px))/2) 6px;-webkit-mask-image:radial-gradient(ellipse 75% 75% at 50% 50%,#000 85%,transparent 100%);mask-image:radial-gradient(ellipse 75% 75% at 50% 50%,#000 85%,transparent 100%);animation:float 5s ease-in-out infinite}
 @keyframes float{50%{transform:translateY(-8px)}}
 .sub{font-size:1.1rem;color:var(--mut);margin:16px 0 24px}
 .btn{display:block;position:relative;overflow:hidden;text-align:center;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#2a1a00;font-weight:700;font-size:1.1rem;text-decoration:none;padding:18px 20px;border-radius:14px;box-shadow:0 8px 30px rgba(245,197,66,.3),0 0 0 1px rgba(255,255,255,.25) inset}
@@ -34,8 +34,8 @@ p{margin-bottom:14px}
 .btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .small{font-size:.85rem;color:var(--mut);text-align:center;margin-top:10px}
 .strip{overflow:hidden;border-block:1px solid var(--line);background:rgba(139,61,255,.1);padding:11px 0;white-space:nowrap}
-.strip div{display:inline-block;animation:run 22s linear infinite;color:var(--gold2);font-weight:700}
-.strip span{margin:0 22px}
+.strip div{display:inline-block;animation:run 34s linear infinite;color:var(--gold2);font-weight:700}
+.strip span{margin:0 12px;letter-spacing:.05em}
 @keyframes run{to{transform:translateX(-50%)}}
 .ph{background:var(--card);border:1px dashed var(--line);border-radius:var(--r);display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:.9rem;overflow:hidden}
 .ph img{width:100%;height:100%;object-fit:cover;display:block}
@@ -46,7 +46,7 @@ p{margin-bottom:14px}
 .hint{text-align:center;color:var(--mut);font-size:.85rem}
 ul.dores{list-style:none}
 ul.dores li{padding:14px 16px 14px 46px;margin-bottom:10px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);position:relative}
-ul.dores li::before{content:"✕";position:absolute;left:16px;color:var(--pur2);font-weight:700}
+ul.dores li::before{content:"close";position:absolute;left:14px;top:14px;color:var(--pur2)}
 .box{background:linear-gradient(160deg,rgba(139,61,255,.22),rgba(19,8,42,.9));border:1px solid var(--pur);border-radius:var(--r);padding:20px}
 .itens{display:grid;gap:12px}
 .item{display:flex;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
@@ -72,7 +72,7 @@ ul.dores li::before{content:"✕";position:absolute;left:16px;color:var(--pur2);
 .preco{font-family:"Bricolage Grotesque",sans-serif;font-size:3.6rem;font-weight:800;line-height:1.1;color:var(--gold2)}
 .oferta ul{list-style:none;text-align:left;margin:18px 0 22px}
 .oferta li{padding:9px 0 9px 28px;position:relative;border-bottom:1px solid var(--line)}
-.oferta li::before{content:"✓";position:absolute;left:0;color:var(--gold);font-weight:700}
+.oferta li::before{content:"check_circle";position:absolute;left:0;top:10px;color:var(--gold)}
 details{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:15px 16px;margin-bottom:10px}
 details[open]{border-color:var(--pur)}
 summary{cursor:pointer;font-weight:700}
@@ -84,9 +84,31 @@ footer{padding:26px 0 10px;text-align:center;font-size:.8rem;color:var(--mut);bo
 .rv{opacity:0;transform:translateY(22px);transition:opacity .6s,transform .6s}
 .rv.in{opacity:1;transform:none}
 .bonus h3{font-size:1.5rem;font-weight:800;margin-bottom:12px}.bonus+.bonus{margin-top:16px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+.ms,ul.dores li::before,.oferta li::before,.chk li::before{font-family:"Material Symbols Rounded";font-weight:500;font-style:normal;letter-spacing:normal;text-transform:none;line-height:1;white-space:nowrap;font-feature-settings:"liga";-webkit-font-feature-settings:"liga";font-variation-settings:"FILL" 1;-webkit-font-smoothing:antialiased}
+.item i.ms{font-size:20px}
+.hint .ms{vertical-align:middle;font-size:18px;margin-right:4px}
+.bn{border:1px solid var(--gold);border-radius:20px;padding:20px 18px;margin-bottom:16px;background:linear-gradient(180deg,rgba(245,197,66,.1),rgba(19,8,42,.95));box-shadow:0 0 40px rgba(139,61,255,.25)}
+.bh{display:flex;gap:14px;align-items:center;margin-bottom:12px}
+.bh>i{flex:0 0 54px;height:54px;border-radius:16px;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#2a1a00;display:grid;place-items:center;font-size:30px}
+.bh h3{font-size:1.3rem;font-weight:800}
+.bh .tag{margin-bottom:6px}
+.mini .ms{display:block;color:var(--gold);font-size:22px;margin-bottom:4px}
+.vs{display:flex;align-items:center;gap:8px;margin:14px 0}
+.vs>div{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 8px;text-align:center}
+.vs .go{border-color:var(--gold);background:rgba(245,197,66,.1)}
+.vs small{display:block;color:var(--mut);font-size:.78rem}
+.vs b{font-size:1rem}.vs .go b{color:var(--gold2)}
+.vs>i{color:var(--gold)}
+.chk{list-style:none}
+.chk li{padding:6px 0 6px 30px;position:relative}
+.chk li::before{content:"check_circle";position:absolute;left:0;top:7px;color:var(--gold)}
+.rv .sv{opacity:0;transform:translateY(20px);transition:opacity .55s,transform .55s;transition-delay:calc(var(--i,0)*80ms)}
+.rv.in .sv{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,.sv{opacity:1!important;transform:none!important}html{scroll-behavior:auto}}
 @media (min-width:700px){h1{font-size:2.9rem}h2{font-size:2.1rem}body{font-size:18px}}
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,1,0&display=block" rel="stylesheet">
+<noscript><style>.rv,.sv{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body>
 <main>
@@ -99,7 +121,7 @@ footer{padding:26px 0 10px;text-align:center;font-size:.8rem;color:var(--mut);bo
   <p class="small">Pagamento único. Acesso imediato.</p>
 </div></section>
 
-<div class="strip"><div><span>Celular</span><span>Gemini</span><span>Ultra realismo</span><span>Motion control</span><span>Celular</span><span>Gemini</span><span>Ultra realismo</span><span>Motion control</span><span>Celular</span><span>Gemini</span><span>Ultra realismo</span><span>Motion control</span><span>Celular</span><span>Gemini</span><span>Ultra realismo</span><span>Motion control</span></div></div>
+<div class="strip"><div><span>ULTRA REALISMO</span><span>•</span><span>APENAS COM O CELULAR</span><span>•</span><span>GEMINI</span><span>•</span><span>LANÇAMENTO NO MERCADO</span><span>•</span><span>ULTRA REALISMO</span><span>•</span><span>APENAS COM O CELULAR</span><span>•</span><span>GEMINI</span><span>•</span><span>LANÇAMENTO NO MERCADO</span><span>•</span><span>ULTRA REALISMO</span><span>•</span><span>APENAS COM O CELULAR</span><span>•</span><span>GEMINI</span><span>•</span><span>LANÇAMENTO NO MERCADO</span><span>•</span><span>ULTRA REALISMO</span><span>•</span><span>APENAS COM O CELULAR</span><span>•</span><span>GEMINI</span><span>•</span><span>LANÇAMENTO NO MERCADO</span><span>•</span></div></div>
 
 <section class="rv"><div class="w">
   <h2>Modelos criadas com o <em>método</em></h2>
@@ -110,7 +132,7 @@ footer{padding:26px 0 10px;text-align:center;font-size:.8rem;color:var(--mut);bo
     <figure class="ph" data-img="3">Imagem 4</figure>
     <figure class="ph" data-img="4">Imagem 5</figure>
   </div>
-  <p class="hint">Arraste para o lado</p>
+  <p class="hint"><i class="ms">swipe</i>Arraste para o lado</p>
 </div></section>
 
 <section class="rv"><div class="w">
@@ -139,19 +161,19 @@ footer{padding:26px 0 10px;text-align:center;font-size:.8rem;color:var(--mut);bo
 <section class="rv"><div class="w">
   <h2>O que você vai <em>receber</em></h2>
   <div class="itens">
-    <div class="item"><i>1</i><div><b>Método completo, passo a passo</b><p>Do zero ao resultado, em linguagem simples e feito para iniciantes.</p></div></div>
-    <div class="item"><i>2</i><div><b>Criação da modelo no Gemini</b><p>Como criar a modelo e manter o mesmo rosto e estilo em várias imagens.</p></div></div>
-    <div class="item"><i>3</i><div><b>Foto que parece de celular</b><p>Como pedir o visual de câmeras de celular, para a imagem parecer uma foto comum.</p></div></div>
-    <div class="item"><i>4</i><div><b>Ultra realismo</b><p>Pele natural, detalhes e luz do ambiente, para fugir do aspecto de boneca.</p></div></div>
-    <div class="item"><i>5</i><div><b>Motion control</b><p>Como dar movimento à modelo em vídeos curtos para Reels, TikTok e Stories.</p></div></div>
+    <div class="item"><i class="ms">menu_book</i><div><b>Método completo, passo a passo</b><p>Do zero ao resultado, em linguagem simples e feito para iniciantes.</p></div></div>
+    <div class="item"><i class="ms">face_retouching_natural</i><div><b>Criação da modelo no Gemini</b><p>Como criar a modelo e manter o mesmo rosto e estilo em várias imagens.</p></div></div>
+    <div class="item"><i class="ms">photo_camera</i><div><b>Foto que parece de celular</b><p>Como pedir o visual de câmeras de celular, para a imagem parecer uma foto comum.</p></div></div>
+    <div class="item"><i class="ms">auto_awesome</i><div><b>Ultra realismo</b><p>Pele natural, detalhes e luz do ambiente, para fugir do aspecto de boneca.</p></div></div>
+    <div class="item"><i class="ms">videocam</i><div><b>Motion control</b><p>Como dar movimento à modelo em vídeos curtos para Reels, TikTok e Stories.</p></div></div>
   </div>
 </div></section>
 
 <section class="rv"><div class="w">
-  <h2>Você leva <em>2 bônus</em></h2>
-  <div class="bonus">
-    <span class="tag">Bônus 1</span>
-    <h3>App Fábrica de Prompts</h3>
+  <h2>Você leva <em>3 bônus</em> junto</h2>
+  <p class="mut">Incluídos no seu acesso, sem custo extra.</p>
+  <article class="bn">
+    <div class="bh"><i class="ms">auto_fix_high</i><div><span class="tag">Bônus 1</span><h3>App Fábrica de Prompts</h3></div></div>
     <p>Uma ferramenta onde você descreve a sua ideia e ela gera o seu próprio prompt, em vez de você copiar e colar qualquer um da internet.</p>
     <ol class="steps">
       <li>Escolha a categoria, como Lifestyle.</li>
@@ -159,18 +181,27 @@ footer{padding:26px 0 10px;text-align:center;font-size:.8rem;color:var(--mut);bo
       <li>Personalize as opções e receba o prompt pronto para usar no Gemini.</li>
     </ol>
     <div class="mini">
-      <div><b>Imagens e vídeos</b>Prompts para os dois formatos.</div>
-      <div><b>Personalização</b>Escolha as opções, sem digitar tudo.</div>
-      <div><b>Gerar ideia</b>Sem ideia? O app sugere uma.</div>
-      <div><b>Minha biblioteca</b>Guarde os seus prompts.</div>
+      <div><i class="ms">image</i><b>Imagens e vídeos</b>Prompts para os dois formatos.</div>
+      <div><i class="ms">tune</i><b>Personalização</b>Escolha as opções, sem digitar tudo.</div>
+      <div><i class="ms">lightbulb</i><b>Gerar ideia</b>Sem ideia? O app sugere uma.</div>
+      <div><i class="ms">bookmark</i><b>Minha biblioteca</b>Guarde os seus prompts.</div>
     </div>
-  </div>
-  <div class="bonus">
-    <span class="tag">Bônus 2</span>
-    <h3>Google AI Plus por menos de R$ <span data-cfg="PLUS_NOVO"></span> por mês</h3>
-    <p>Para criar vídeos no Gemini é preciso o plano Google AI Plus, que custa <b class="de">R$ <span data-cfg="PLUS_NORMAL"></span></b> por mês. Aqui você aprende a ativar esse plano pagando menos de R$ <span data-cfg="PLUS_NOVO"></span> por mês.</p>
-    <p class="mut" style="margin:0">Passo a passo direto no celular, para você criar os seus vídeos sem pesar no bolso.</p>
-  </div>
+  </article>
+  <article class="bn">
+    <div class="bh"><i class="ms">smart_display</i><div><span class="tag">Bônus 2</span><h3>Vídeos no Gemini por menos de R$ <span data-cfg="PLUS_NOVO"></span> por mês</h3></div></div>
+    <p>Para criar vídeos no Gemini é preciso o plano Google AI Plus. Aqui você aprende a ativar esse plano pagando bem menos que o valor normal.</p>
+    <div class="vs">
+      <div><small>Valor normal</small><b class="de">R$ <span data-cfg="PLUS_NORMAL"></span>/mês</b></div>
+      <i class="ms">arrow_forward</i>
+      <div class="go"><small>Você aprende a pagar</small><b>menos de R$ <span data-cfg="PLUS_NOVO"></span>/mês</b></div>
+    </div>
+    <ul class="chk"><li>Libera a criação de vídeos no Gemini</li><li>Passo a passo direto no celular</li></ul>
+  </article>
+  <article class="bn">
+    <div class="bh"><i class="ms">campaign</i><div><span class="tag">Bônus 3</span><h3>Como divulgar nas redes sociais</h3></div></div>
+    <p>Com a modelo pronta, o próximo passo é mostrar o seu produto ou serviço para o público certo. Aprenda onde postar e como apresentar o conteúdo em cada rede.</p>
+    <ul class="chk"><li>Como divulgar no TikTok Shop</li><li>Como divulgar no Instagram</li><li>Como divulgar no Facebook</li></ul>
+  </article>
 </div></section>
 
 <section class="rv"><div class="w">
@@ -207,6 +238,7 @@ footer{padding:26px 0 10px;text-align:center;font-size:.8rem;color:var(--mut);bo
       <li>Celular, ultra realismo e motion control</li>
       <li>Bônus 1: app Fábrica de Prompts</li>
       <li>Bônus 2: Google AI Plus por menos de R$ <span data-cfg="PLUS_NOVO"></span> por mês</li>
+      <li>Bônus 3: como divulgar no TikTok Shop, Instagram e Facebook</li>
       <li><span data-cfg="GARANTIA_DIAS"></span> dias de garantia</li>
     </ul>
     <a class="btn" href="#" data-cta>Quero acesso agora</a>
@@ -229,55 +261,69 @@ footer{padding:26px 0 10px;text-align:center;font-size:.8rem;color:var(--mut);bo
 </main>
 
 <footer><div class="w">
-  <p>Valores e condições do Google podem mudar. Os resultados variam conforme a prática e o uso de cada pessoa. Não há promessa de ganho financeiro. Este conteúdo não é afiliado nem endossado pelo Google. Gemini é marca registrada de seus titulares.</p>
+  <p>Valores e condições do Google podem mudar. Os resultados variam conforme a prática e o uso de cada pessoa. Não há promessa de ganho financeiro. Este conteúdo não é afiliado nem endossado pelo Google, TikTok ou Meta. Gemini, TikTok, Instagram e Facebook são marcas registradas de seus titulares.</p>
 </div></footer>
 
 <a id="fl" class="btn" href="#" data-cta>Quero criar minha modelo por R$ <span data-cfg="PRECO"></span></a>
 
 <script>
-/* ========= CONFIG: edite só aqui ========= */
+/* ================= CONFIG: troque só aqui ================= */
 var CONFIG = {
-  PIXEL_ID: "",            // ID do pixel da Meta (só os números)
-  CHECKOUT_URL: "",        // link do checkout da Kirvano
-  IMAGES: ["", "", "", "", ""],   // links das 5 imagens
-  PRINTS: ["", "", "", "", ""],   // links dos prints de depoimentos
+  PIXEL_ID: "COLE_O_ID_DO_PIXEL_AQUI",           // só os números do pixel da Meta
+  CHECKOUT_URL: "COLE_O_LINK_DO_CHECKOUT_AQUI",  // link do checkout da Kirvano
+  IMAGES: [                                       // 5 imagens (link do GitHub ou caminho, ex: imagens/1.jpg)
+    "LINK_DA_IMAGEM_1_AQUI","LINK_DA_IMAGEM_2_AQUI","LINK_DA_IMAGEM_3_AQUI","LINK_DA_IMAGEM_4_AQUI","LINK_DA_IMAGEM_5_AQUI"
+  ],
+  PRINTS: [                                       // prints de depoimentos
+    "LINK_DO_PRINT_1_AQUI","LINK_DO_PRINT_2_AQUI","LINK_DO_PRINT_3_AQUI","LINK_DO_PRINT_4_AQUI","LINK_DO_PRINT_5_AQUI"
+  ],
   PRECO: "47",
   PRECO_OUTRAS: "247",
-  PLUS_NORMAL: "29,90",   // valor normal mensal do Google AI Plus
-  PLUS_NOVO: "5",         // valor que o aluno aprende a pagar (menos de)
+  PLUS_NORMAL: "29,90",
+  PLUS_NOVO: "5",
   GARANTIA_DIAS: "7"
 };
-/* ========================================= */
+/* ========================================================== */
 
 document.querySelectorAll("[data-cfg]").forEach(function(el){el.textContent=CONFIG[el.dataset.cfg]});
+
+function isImg(s){return /^(https?:)?\/\//i.test(s)||/^\.{0,2}\//.test(s)||/\.(png|jpe?g|webp|gif|avif|svg)$/i.test(s)}
 function fill(sel,attr,list){document.querySelectorAll(sel).forEach(function(el){
   var u=list[+el.getAttribute(attr)];
-  if(u){var i=new Image();i.src=u;i.alt="";i.loading="lazy";el.textContent="";el.appendChild(i);el.style.border="0"}
+  if(isImg(u)){var i=new Image();i.src=u;i.alt="";i.loading="lazy";el.textContent="";el.appendChild(i);el.style.border="0"}
+  else{el.textContent=u}
 })}
 fill("[data-img]","data-img",CONFIG.IMAGES);
 fill("[data-print]","data-print",CONFIG.PRINTS);
 
-/* Pixel Meta + PageView */
-if(CONFIG.PIXEL_ID){
+/* Pixel Meta: dispara PageView ao abrir a página */
+if(/^\d{6,}$/.test(CONFIG.PIXEL_ID)){
   !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");
   fbq("init",CONFIG.PIXEL_ID);
   fbq("track","PageView");
 }
 
 /* Checkout: repassa as UTMs da página para o link */
-var dest=CONFIG.CHECKOUT_URL;
+var dest=/^https?:\/\//i.test(CONFIG.CHECKOUT_URL)?CONFIG.CHECKOUT_URL:"";
 if(dest&&location.search){dest+=(dest.indexOf("?")>-1?"&":"?")+location.search.slice(1)}
 document.querySelectorAll("[data-cta]").forEach(function(a){
   a.href=dest||"#";
   a.addEventListener("click",function(){if(window.fbq)fbq("track","InitiateCheckout")});
 });
 
-/* CTA flutuante e entrada das seções */
+/* CTA flutuante */
 var fl=document.getElementById("fl");
 addEventListener("scroll",function(){fl.classList.toggle("on",scrollY>420)},{passive:true});
+
+/* Seções e itens aparecem conforme a rolagem */
 var rv=document.querySelectorAll(".rv");
+rv.forEach(function(sec){
+  sec.querySelectorAll(".item,.dores li,details,.mini>div,.cmp .row,.bn,.car .ph,.oferta li,.steps li").forEach(function(el,i){
+    el.classList.add("sv");el.style.setProperty("--i",Math.min(i,8));
+  });
+});
 if("IntersectionObserver" in window){
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.1});
   rv.forEach(function(el){io.observe(el)});
 }else{rv.forEach(function(el){el.classList.add("in")})}
 </script>
