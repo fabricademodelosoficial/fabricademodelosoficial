@@ -104,6 +104,12 @@ footer{padding:26px 0 10px;text-align:center;font-size:.8rem;color:var(--mut);bo
 .chk li::before{content:"check_circle";position:absolute;left:0;top:7px;color:var(--gold)}
 .rv .sv{opacity:0;transform:translateY(20px);transition:opacity .55s,transform .55s;transition-delay:calc(var(--i,0)*80ms)}
 .rv.in .sv{opacity:1;transform:none}
+.vid{--vr:9 / 16;aspect-ratio:var(--vr);max-width:340px;margin:0 auto 22px;border-radius:var(--r);overflow:hidden;border:1px dashed var(--line);background:var(--card);display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:.9rem;text-align:center;padding:10px}
+.vid iframe,.vid video{width:100%;height:100%;border:0;display:block;background:#000}
+.gar{text-align:center;border:2px solid var(--gold);border-radius:22px;padding:28px 20px;background:linear-gradient(180deg,rgba(245,197,66,.12),rgba(19,8,42,.95));box-shadow:0 0 40px rgba(139,61,255,.25)}
+.gar>i{display:grid;place-items:center;width:76px;height:76px;margin:0 auto 14px;border-radius:50%;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#2a1a00;font-size:42px;font-style:normal}
+.gar h2{margin-bottom:12px}
+.gar .chk{display:inline-block;text-align:left;margin-top:4px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,.sv{opacity:1!important;transform:none!important}html{scroll-behavior:auto}}
 @media (min-width:700px){h1{font-size:2.9rem}h2{font-size:2.1rem}body{font-size:18px}}
 </style>
@@ -218,6 +224,7 @@ footer{padding:26px 0 10px;text-align:center;font-size:.8rem;color:var(--mut);bo
 
 <section class="rv"><div class="w">
   <h2>O que os alunos <em>dizem</em></h2>
+  <div class="vid" data-vid>COLE_O_LINK_DO_VIDEO_AQUI</div>
   <div class="car pr">
     <figure class="ph" data-print="0">Depoimento 1</figure>
     <figure class="ph" data-print="1">Depoimento 2</figure>
@@ -226,6 +233,19 @@ footer{padding:26px 0 10px;text-align:center;font-size:.8rem;color:var(--mut);bo
     <figure class="ph" data-print="4">Depoimento 5</figure>
   </div>
   <p class="hint">Prints reais de alunos. Arraste para o lado.</p>
+</div></section>
+
+<section class="rv"><div class="w">
+  <div class="gar">
+    <i class="ms">verified_user</i>
+    <h2>Garantia de <em><span data-cfg="GARANTIA_DIAS"></span> dias</em></h2>
+    <p>Entre, acesse o conteúdo e aplique o passo a passo. Se em até <span data-cfg="GARANTIA_DIAS"></span> dias não fizer sentido para você, o reembolso é feito pela plataforma de pagamento, com devolução do valor pago.</p>
+    <ul class="chk">
+      <li>Você testa antes de decidir</li>
+      <li>Devolução do valor pago</li>
+      <li>Pedido feito direto na plataforma de pagamento</li>
+    </ul>
+  </div>
 </div></section>
 
 <section class="rv"><div class="w">
@@ -242,7 +262,7 @@ footer{padding:26px 0 10px;text-align:center;font-size:.8rem;color:var(--mut);bo
       <li><span data-cfg="GARANTIA_DIAS"></span> dias de garantia</li>
     </ul>
     <a class="btn" href="#" data-cta>Quero acesso agora</a>
-    <p class="small">Compra segura. Acesso após a confirmação do pagamento.</p>
+    <p class="small">Compra segura. <span data-cfg="GARANTIA_DIAS"></span> dias de garantia. Acesso após a confirmação do pagamento.</p>
   </div>
 </div></section>
 
@@ -270,13 +290,15 @@ footer{padding:26px 0 10px;text-align:center;font-size:.8rem;color:var(--mut);bo
 /* ================= CONFIG: troque só aqui ================= */
 var CONFIG = {
   PIXEL_ID: "1063480819537218",           // só os números do pixel da Meta
-  CHECKOUT_URL: "https://app.zuptos.com.br/checkout/ee1bb228ee2e182c",  // link do checkout da Kirvano
-  IMAGES: [                                       // 5 imagens (link do GitHub ou caminho, ex: imagens/1.jpg)
+  CHECKOUT_URL: "https://app.zuptos.com.br/checkout/ee1bb228ee2e182c",  // link do checkout
+  IMAGES: [
     "modelo11.png","modelo2.png","modelo3.png","modelo4.png","modelo5.png"
   ],
-  PRINTS: [                                       // prints de depoimentos
+  PRINTS: [
     "print1.png","print33.png","print3.png","print4.png","print5.png.jpeg"
   ],
+  VIDEO_URL: "COLE_O_LINK_DO_VIDEO_AQUI",   // link do vídeo na Vimeo (ou .mp4)
+  VIDEO_RATIO: "9 / 16",                       // vertical = "9 / 16" | horizontal = "16 / 9"
   PRECO: "47",
   PRECO_OUTRAS: "247",
   PLUS_NORMAL: "29,90",
@@ -295,6 +317,24 @@ function fill(sel,attr,list){document.querySelectorAll(sel).forEach(function(el)
 })}
 fill("[data-img]","data-img",CONFIG.IMAGES);
 fill("[data-print]","data-print",CONFIG.PRINTS);
+/* Vídeo de depoimento (Vimeo ou mp4) */
+(function(){
+  var box=document.querySelector("[data-vid]");if(!box)return;
+  var u=CONFIG.VIDEO_URL||"";
+  box.style.setProperty("--vr",CONFIG.VIDEO_RATIO||"9 / 16");
+  var m=u.match(/vimeo\.com\/(?:video\/)?(\d+)(?:\/([a-z0-9]+))?/i);
+  if(m){
+    var hm=u.match(/[?&]h=([a-z0-9]+)/i),hash=m[2]||(hm&&hm[1])||"";
+    var f=document.createElement("iframe");
+    f.src="https://player.vimeo.com/video/"+m[1]+"?"+(hash?"h="+hash+"&":"")+"title=0&byline=0&portrait=0&playsinline=1";
+    f.allow="autoplay; fullscreen; picture-in-picture";f.allowFullscreen=true;f.loading="lazy";f.title="Depoimento de aluno";
+    box.textContent="";box.appendChild(f);box.style.border="0";
+  }else if(/\.(mp4|webm|mov)(\?.*)?$/i.test(u)){
+    var v=document.createElement("video");v.src=u;v.controls=true;v.playsInline=true;v.preload="metadata";
+    box.textContent="";box.appendChild(v);box.style.border="0";
+  }else{box.textContent=u}
+})();
+
 
 /* Pixel Meta: dispara PageView ao abrir a página */
 if(/^\d{6,}$/.test(CONFIG.PIXEL_ID)){
